@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Tool - Offline Sync</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Teacher Tool</h1>
+      <span class="badge offline-badge hidden">Offline</span>
+      <span class="badge sync-badge hidden">Syncing...</span>
+    </div>
+    <div class="header-right">
+      <span class="sync-status" id="syncStatus">Online</span>
+      <button id="syncNowBtn" class="btn btn-sm" title="Sync now">Sync</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="attendance">Attendance</button>
+    <button class="tab" data-tab="scores">Scores</button>
+    <button class="tab" data-tab="notes">Notes</button>
+    <button class="tab" data-tab="sync-log">Sync Log</button>
+  </nav>
+
+  <main>
+    <!-- ATTENDANCE -->
+    <section id="tab-attendance" class="tab-content active">
+      <div class="toolbar">
+        <h2>Attendance</h2>
+        <div>
+          <input type="date" id="attendanceDate" />
+          <button id="addStudentBtn" class="btn btn-primary">+ Student</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-msg" id="attendanceEmpty">No students. Add one to get started.</p>
+      <p class="pending-count" id="attendancePending"></p>
+    </section>
+
+    <!-- SCORES -->
+    <section id="tab-scores" class="tab-content">
+      <div class="toolbar">
+        <h2>Scores</h2>
+        <div>
+          <input type="text" id="scoreSearch" placeholder="Search student..." />
+          <button id="addScoreBtn" class="btn btn-primary">+ Score</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="scoresTable">
+          <thead>
+            <tr><th>Student</th><th>Subject</th><th>Score</th><th>Max</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="scoresBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-msg" id="scoresEmpty">No scores recorded yet.</p>
+    </section>
+
+    <!-- NOTES -->
+    <section id="tab-notes" class="tab-content">
+      <div class="toolbar">
+        <h2>Notes</h2>
+        <button id="addNoteBtn" class="btn btn-primary">+ Note</button>
+      </div>
+      <div id="notesContainer"></div>
+      <p class="empty-msg" id="notesEmpty">No notes yet.</p>
+    </section>
+
+    <!-- SYNC LOG -->
+    <section id="tab-sync-log" class="tab-content">
+      <div class="toolbar">
+        <h2>Sync Log</h2>
+        <button id="clearLogBtn" class="btn btn-sm">Clear</button>
+      </div>
+      <div id="syncLogContainer"></div>
+      <p class="empty-msg" id="syncLogEmpty">No sync events yet.</p>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn">Cancel</button>
+        <button id="modalConfirm" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
